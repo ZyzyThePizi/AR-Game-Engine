@@ -4,11 +4,12 @@ import * as normalizationUtils from "../../utils/normalizationMethods";
 import { Effects } from "../../utils/effects";
 import * as gameUi from "../../utils/gameUi";
 import { GameOverScreen } from "./GameOverScreen";
-import { byDifficulty, byTheme, scoreMultiplier } from "../../state/settings";
+import { byDifficulty, byTheme } from "../../state/settings";
 import { GameType, gameName } from "../../DataTypes/GameTypes";
 import { t } from "../../utils/i18n";
 import { PowerUpArt, PowerUpKind, POWER_UP_COLORS } from "../../utils/powerUps";
 import { imageSprite } from "../../utils/sprites";
+import { formatPoints, leaderboardKey, POINTS, ScoreKeeper } from "../../utils/scoring";
 
 type ServerState = 'healthy' | 'outdated' | 'critical' | 'dead';
 
@@ -46,8 +47,7 @@ export class PatchTheServer {
     // Mikulás theme ("Shine the Boots"): the servers are boots in the window that get muddy;
     // holding a hand on one brushes it clean. A boot left dirty gets the virgács instead of
     // presents. It has its own leaderboard.
-    private readonly LEADERBOARD_KEY = byTheme({ classic: "patchTheServerLeaderboard", mikulas: "shineTheBootsLeaderboard" });
-    private readonly SCORE_MULTIPLIER = scoreMultiplier();
+    private readonly LEADERBOARD_KEY = leaderboardKey(byTheme({ classic: "patchTheServerLeaderboard", mikulas: "shineTheBootsLeaderboard" }));
     // power-ups follow the pace: none while it is calm, then more often the faster it gets.
     // Freeze is only offered when several servers need help, Hotfix only when one is down and
     // at most MAX_HOTFIXES times, so they stretch a good run without making it endless.
@@ -67,6 +67,8 @@ export class PatchTheServer {
     private hudCanvas: HTMLCanvasElement;
     private hudCtx: any;
     private effects = new Effects();
+    // +100 per patch, −100 per server lost, +10 per second survived at the end (utils/scoring.ts)
+    private score = new ScoreKeeper();
 
     private servers: ServerCell[] = [];
     private images: Record<ServerState, HTMLImageElement>;
@@ -115,7 +117,6 @@ export class PatchTheServer {
 
     private initGame(): void {
         this.ctx.clearRect(0, 0, this.cvWidth, this.cvHeight);
-        gameController.score = 0;
         this.createGrid();
         this.lastFrameTime = performance.now();
         this.animationId = requestAnimationFrame(() => this.gameLoop());
@@ -229,7 +230,8 @@ export class PatchTheServer {
                 server.patchProgressMs = 0;
                 this.deadCount++;
                 this.effects.burst(server.x + server.w / 2, server.y + server.h / 2, "#333333", 24);
-                this.effects.floatText(server.x + server.w / 2, server.y, t("serverDown"), gameUi.COLORS.danger);
+                const points = this.score.mistake();
+                this.effects.floatText(server.x + server.w / 2, server.y, t("serverDown") + " " + formatPoints(points), gameUi.COLORS.danger);
             }
         });
     }
@@ -259,7 +261,8 @@ export class PatchTheServer {
                 this.setState(server, 'healthy');
                 this.patchedCount++;
                 this.effects.burst(server.x + server.w / 2, server.y + server.h / 2, "#22c55e");
-                this.effects.floatText(server.x + server.w / 2, server.y, t("serverPatched"), "#22c55e");
+                const points = this.score.good();
+                this.effects.floatText(server.x + server.w / 2, server.y, t("serverPatched") + " " + formatPoints(points), "#22c55e");
             }
         });
     }
@@ -471,7 +474,7 @@ export class PatchTheServer {
         const cy = this.hudCanvas.height / 2;
         // the HUD changes ~10 times a second at most (the 0.1 s clock): redraw it only then
         const key = [this.freezeMs > 0 ? "f" + Math.ceil(this.freezeMs / 1000) + (this.freezeMs / this.FREEZE_MS).toFixed(2) : "s" + this.speedLevel,
-            (this.elapsedMs / 1000).toFixed(1), this.deadCount, this.patchedCount].join("|");
+            (this.elapsedMs / 1000).toFixed(1), this.deadCount, this.score.total].join("|");
         if (key === this.hudKey) return;
         this.hudKey = key;
         this.hudCtx.clearRect(0, 0, this.hudCanvas.width, this.hudCanvas.height);
@@ -485,7 +488,8 @@ export class PatchTheServer {
         gameUi.drawStat(this.hudCtx, this.cvWidth / 2, cy, 200, t("survival"), (this.elapsedMs / 1000).toFixed(1) + " s");
         gameUi.drawSegmentBar(this.hudCtx, this.cvWidth - 270, cy, 170, t("down"), this.deadCount, this.MAX_DEAD,
             gameUi.COLORS.danger);
-        gameUi.drawStat(this.hudCtx, this.cvWidth - 90, cy, 150, t("patched"), String(this.patchedCount), "#22c55e");
+        // same layout in every game: the score is always top right
+        gameUi.drawStat(this.hudCtx, this.cvWidth - 90, cy, 150, t("score"), String(this.score.total), gameUi.COLORS.warning);
     }
 
     private endGame(): void {
@@ -496,10 +500,8 @@ export class PatchTheServer {
         this.powerUp = null;
         this.effects.clear();
 
-        // one point per survived second (the original ranking), times the difficulty multiplier
         const seconds = Math.round(this.elapsedMs / 100) / 10;
-        const score = Math.round(seconds * this.SCORE_MULTIPLIER);
-        gameController.score = score;
+        const survivalBonus = this.score.bonus(POINTS.survivalBonus, Math.floor(this.elapsedMs / 1000));
 
         new GameOverScreen({
             ctx: this.ctx,
@@ -507,10 +509,10 @@ export class PatchTheServer {
             cvHeight: this.cvHeight,
             gameName: gameName(GameType.PatchTheServer),
             stats: [
-                { label: t("survivalTime"), value: seconds.toFixed(1) + " s" },
+                { label: t("survivalTime"), value: seconds.toFixed(1) + " s  (" + formatPoints(survivalBonus) + ")" },
                 { label: t("serversPatched"), value: String(this.patchedCount) }
             ],
-            score: score,
+            score: this.score.total,
             leaderboardKey: this.LEADERBOARD_KEY
         });
     }

@@ -112,7 +112,7 @@ A fogaskerék gombbal nyílik meg (kéztartással, kattintással vagy az **S** b
 | Klasszikus | Mikulás | Mit csinál a játékos? |
 |---|---|---|
 | Save the Server | **Save the Snowman** | Elkapja a **tűzgolyókat**, mielőtt megolvasztják a hóembert (a hóember az élettel együtt zsugorodik). A javítókészlet itt **hógolyó**. |
-| Filter the Traffic | **Catch the Gifts** | Elkapja a **játékokat** (maci, építőkocka, labda, baba, könyv). A rossz dolgokhoz ne érjen hozzá, és a vállát se érjék: **virgács, szén, banánhéj, kaktusz**. |
+| Filter the Traffic | **Catch the Gifts** | Elkapja a **játékokat** (maci, építőkocka, labda, baba, könyv). A rossz dolgokhoz ne érjen hozzá, és a vállát se érjék: **virgács, szén, rohadt alma, halszálka**. |
 | Patch the Server | **Shine the Boots** | A **sáros csizmán** (sárga, majd piros) tartja a kezét, hogy kipucolja. Ha egy csizma túl sokáig sáros marad, **virgácsot** kap, és elveszett. A Hotfix itt **varázscsillag**, a Fagyasztás marad hópehely. |
 
 - Hó esik a képre és az oldalra, a bal oldali oszlopban fényfüzér és **Boldog Mikulást!** felirat látszik.
@@ -128,6 +128,18 @@ A fogaskerék gombbal nyílik meg (kéztartással, kattintással vagy az **S** b
 | **Nehéz** | gyorsabb tempó, több veszély, kisebb bónuszok | **×1,5** |
 
 - A **pontokat megszorozzuk** a nehézség szorzójával, így a nehezebb játék több pontot ér.
+
+### Pontozás (minden játékban ugyanaz)
+
+| Mi történik? | Pont közepesen | Könnyű | Nehéz |
+|---|---|---|---|
+| **Jó mozdulat**: kivédett vírus, elkapott csomag, megjavított szerver | **+100** | +50 | +150 |
+| **Hiba**: vírus éri a szervert, rossz dologhoz érsz, kiesik egy szerver | **−100** | −50 | −150 |
+| **Végső bónusz** a Save the Serverben: megmaradt életenként | **+100** | +50 | +150 |
+| **Végső bónusz** a Patch the Serverben: túlélt másodpercenként | **+10** | +5 | +15 |
+
+- A **PONTOK** mező mindig a HUD **jobb felső sarkában** van, és élőben számol; a felúszó „+100” feliratok minden változást mutatnak.
+- A pontszám nem mehet nulla alá.
 - Minden játéknak **egy közös ranglistája van az összes nehézségre**; minden bejegyzés mellett színes címke mutatja, milyen nehézségen játszották.
 - A nehézség minden játék előtt látszik (a visszaszámlálásnál), és a menü Beállítások gombján is.
 
@@ -154,19 +166,19 @@ A fogaskerék gombbal nyílik meg (kéztartással, kattintással vagy az **S** b
 
 **Cél:** védd meg a középen álló szervert a vírusoktól.
 
-- A vírusok a képernyő széleiről repülnek a szerver felé. **Érintsd meg a vírust a kezeddel**, és kivédted (**KIVÉDVE** +1).
-- Minden vírus, amely eléri a szervert, **1 életbe** kerül. A szerver fénye mutatja az állapotát: zöld, aztán sárga, aztán piros.
+- A vírusok a képernyő széleiről repülnek a szerver felé. **Érintsd meg a vírust a kezeddel**, és kivédted: **+100 pont**.
+- Minden vírus, amely eléri a szervert, **1 életbe** és **−100 pontba** kerül. A szerver fénye mutatja az állapotát: zöld, aztán sárga, aztán piros.
 - **Idő:** 45 másodperc, a stopperrel meghosszabbítható.
 - **A játék véget ér**, ha lejár az idő, vagy a szerver élete 0-ra csökken.
-- **HUD:** ÉLET (10 szegmens), IDŐ, KIVÉDVE.
+- **HUD:** ÉLET (10 szegmens), IDŐ, PONTOK.
 
 **Gyűjthető tárgyak:** a **stopper** (plusz idő) és a **javítókészlet** (plusz élet). Lásd a [8. fejezetet](#8-bónuszok-és-gyűjthető-tárgyak).
 
 ![Javítókészlet](images/hu/save-repair-kit.png)
 
-**Pontszám:** `(megmaradt élet + 1) × kivédett vírusok × 10 × szorzó`
+**Pontszám:** `kivédett × 100 − találat × 100 + megmaradt élet × 100`, az egész szorozva a szorzóval.
 
-*Példa közepes nehézségen: 7 megmaradt élet és 23 kivédett vírus → (7 + 1) × 23 × 10 × 1 = 1840 pont.* A sok kivédés **és** az egészséges szerver is számít.
+*Példa közepes nehézségen: 30 kivédett, 3 találat, 7 megmaradt élet → 3000 − 300 + 700 = 3400 pont.* A sok kivédés **és** az egészséges szerver is számít.
 
 | | Könnyű | Közepes | Nehéz |
 |---|---|---|---|
@@ -183,16 +195,16 @@ A fogaskerék gombbal nyílik meg (kéztartással, kattintással vagy az **S** b
 
 **Cél:** kapd el a jó csomagokat, a vírusokat pedig tartsd távol a testedtől.
 
-- Fentről zöld **csomagok** esnek. **Érintsd meg őket a kezeddel**, és elkaptad: **+100 pont** (× szorzó).
-- Piros **vírusok** is esnek. A **vállad** körüli szaggatott vonalú terület a tested. Ha egy vírus beleesik, az **−200 pont** (× szorzó), és ugyanennyit ér az is, ha **a kezeddel hozzáérsz egy vírushoz**. Oldalra lépve kerüld ki, és tartsd távol tőle a kezed.
+- Fentről zöld **csomagok** esnek. **Érintsd meg őket a kezeddel**, és elkaptad: **+100 pont**.
+- Piros **vírusok** is esnek. A **vállad** körüli szaggatott vonalú terület a tested. Ha egy vírus beleesik, az **−100 pont**, és ugyanennyit ér az is, ha **a kezeddel hozzáérsz egy vírushoz**. Oldalra lépve kerüld ki, és tartsd távol tőle a kezed.
 - A leejtett csomagokért nem jár pontlevonás.
 - **Idő:** 60 másodperc, a stopperrel meghosszabbítható.
 - Idővel egyre sűrűbb: játék közben egy második csomag és egy második vírus is beszáll.
-- **HUD:** PONTOK, IDŐ, ELKAPVA.
+- **HUD:** ELKAPVA, IDŐ, PONTOK.
 
 **Gyűjthető tárgy:** egy leeső **stopper** plusz időért.
 
-**Pontszám:** `elkapott csomagok × 100 − vírustalálatok × 200`, az egészet szorozva a nehézség szorzójával. Könnyű fokozaton egy csomag +50, egy találat −100; nehéz fokozaton +150 és −300. A pontszám nulla alá is mehet.
+**Pontszám:** `elkapott csomagok × 100 − vírustalálatok × 100`, szorozva a szorzóval. Könnyű fokozaton egy csomag +50, egy találat −50; nehéz fokozaton +150 és −150.
 
 | | Könnyű | Közepes | Nehéz |
 |---|---|---|---|
@@ -211,17 +223,17 @@ A fogaskerék gombbal nyílik meg (kéztartással, kattintással vagy az **S** b
 
 - 15 szerver, induláskor mind **zöld** (egészséges).
 - Időnként egy véletlenszerű szerver operációs rendszere **elavul**: **sárga** lesz ⚠, és ha senki nem segít, **piros**. Az alatta lévő sáv mutatja, mennyi idő van még hátra.
-- **Tartsd a kezed a sárga vagy piros szerveren**, amíg a gyűrű megtelik (kb. 1,5 másodperc), és **megjavítod**: újra zöld lesz (**JAVÍTVA** +1). Ha elveszed a kezed, a gyűrű újraindul.
-- Ha egy szerver túl sokáig piros marad, **fekete** lesz. Az végleg kiesett (**KIESETT**).
+- **Tartsd a kezed a sárga vagy piros szerveren**, amíg a gyűrű megtelik (kb. 1,5 másodperc), és **megjavítod**: újra zöld lesz, **+100 pont**. Ha elveszed a kezed, a gyűrű újraindul.
+- Ha egy szerver túl sokáig piros marad, **fekete** lesz. Az végleg kiesett (**KIESETT**): **−100 pont**.
 - **A játék akkor ér véget, amikor 5 szerver fekete.** Nincs időkorlát.
 - **Gyorsul:** 20 másodpercenként rövidebb lesz a sárga és a piros szakasz, és gyakrabban avulnak el szerverek. A HUD **SEBESSÉG** mezője mutatja a szintet.
-- **HUD:** SEBESSÉG (Fagyasztás alatt FAGYASZTVA), TÚLÉLÉSI IDŐ, KIESETT (5 szegmens), JAVÍTVA.
+- **HUD:** SEBESSÉG (Fagyasztás alatt FAGYASZTVA), TÚLÉLÉSI IDŐ, KIESETT (5 szegmens), PONTOK.
 
 **Bónuszok:** **Fagyasztás** és **Hotfix**. Csak akkor jelennek meg, amikor a játék már felgyorsult (lásd a [8. fejezetet](#8-bónuszok-és-gyűjthető-tárgyak)).
 
 ![Patch the Server bónuszok](images/hu/patch-power-ups.png)
 
-**Pontszám:** `túlélt másodpercek × szorzó`, kerekítve. Például 150 másodperc nehéz fokozaton = 225 pont.
+**Pontszám:** `javított × 100 − kiesett × 100 + túlélt másodperc × 10`, szorozva a szorzóval. *Példa közepes nehézségen: 2 perc, 50 javítás, 5 kiesett → 5000 − 500 + 1200 = 5700 pont.*
 
 | | Könnyű | Közepes | Nehéz |
 |---|---|---|---|
@@ -307,6 +319,6 @@ A ranglisták **ebben a böngészőben, ezen a gépen tárolódnak**. Újraindí
 | **Cél** | Védd ki a vírusokat | Kapd el a csomagokat, kerüld a vírusokat | Javítsd meg a sárga/piros szervereket |
 | **Hogyan?** | Érintsd meg a vírusokat | Érintsd meg a csomagokat; a vírusokhoz ne érj, és a válladtól is tartsd távol őket | Tartsd a kezed a szerveren |
 | **Hossz** | 45 mp (+ stopperek) | 60 mp (+ stopperek) | Amíg 5 szerver ki nem esik |
-| **Pontszám** | (élet + 1) × kivédett × 10 | +100 csomagonként, −200 vírustalálatonként | 1 pont túlélt másodpercenként |
+| **Pontszám** | +100 kivédésenként, −100 találatonként, +100 megmaradt életenként | +100 csomagonként, −100 vírustalálatonként | +100 javításonként, −100 kiesett szerverenként, +10 túlélt másodpercenként |
 | **Tárgyak** | Stopper, javítókészlet | Stopper | Fagyasztás, Hotfix |
 | **Szorzó** | Könnyű ×0,5 · Közepes ×1 · Nehéz ×1,5 | ugyanaz | ugyanaz |

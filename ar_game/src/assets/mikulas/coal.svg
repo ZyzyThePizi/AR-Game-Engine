@@ -1,11 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- lump of coal (szen) -->
-  <path d="M10 31 L19 13 L36 7 L51 15 L58 32 L51 51 L34 58 L16 51 Z" fill="#27272a" stroke="#09090b" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M19 13 L30 28 L36 7 Z" fill="#3f3f46"/>
-  <path d="M30 28 L58 32 L51 15 L36 7 Z" fill="#52525b"/>
-  <path d="M30 28 L34 58 L16 51 L10 31 Z" fill="#18181b"/>
-  <g stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"><path d="M39 12 L47 17"/><path d="M22 17 L26 22"/><path d="M50 36 L53 42"/></g>
-  <path d="M22 37 L29 40 M42 40 L35 37" stroke="#f87171" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="27" cy="43" r="2.3" fill="#f87171"/>
-  <circle cx="37" cy="43" r="2.3" fill="#f87171"/>
+  <!-- grumpy lump of hot coal (szén): black rock, glowing ember cracks, angry face -->
+  <path d="M8 33 L17 12 L35 5 L53 13 L60 32 L53 52 L34 60 L14 52 Z" fill="#232326" stroke="#050506" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M17 12 L28 22 L35 5 Z" fill="#3f3f46"/>
+  <path d="M28 22 L49 21 L53 13 L35 5 Z" fill="#52525b"/>
+  <path d="M8 33 L14 52 L22 46 Z" fill="#141416"/>
+  <path d="M53 52 L34 60 L42 52 Z" fill="#141416"/>
+  <g stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"><path d="M37 10 L45 14"/><path d="M21 15 L25 19"/></g>
+  <!-- ember cracks -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 41 L16 43 L14 49 L20 50" stroke="#c2410c" stroke-width="3.5"/>
+    <path d="M10 41 L16 43 L14 49 L20 50" stroke="#fbbf24" stroke-width="1.5"/>
+    <path d="M57 36 L51 41 L54 46" stroke="#c2410c" stroke-width="3.5"/>
+    <path d="M57 36 L51 41 L54 46" stroke="#fbbf24" stroke-width="1.5"/>
+  </g>
+  <!-- angry face -->
+  <path d="M16 27 L28 32 M48 27 L36 32" stroke="#050506" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="24" cy="37" rx="4.2" ry="3.6" fill="#ef4444"/>
+  <ellipse cx="40" cy="37" rx="4.2" ry="3.6" fill="#ef4444"/>
+  <circle cx="24" cy="37" r="1.6" fill="#fde047"/>
+  <circle cx="40" cy="37" r="1.6" fill="#fde047"/>
+  <path d="M24 51 Q32 44 40 51" fill="none" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
 </svg>

@@ -1,16 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- birch switch (virgacs) -->
-  <g stroke="#3f2a14" stroke-width="5" stroke-linecap="round" fill="none">
-    <path d="M30 60 L22 6"/><path d="M31 60 L28 3"/><path d="M33 60 L37 3"/>
-    <path d="M34 60 L44 7"/><path d="M29 60 L14 11"/><path d="M35 60 L51 12"/>
+  <!-- birch switch (virgács): bare, thorny dark twigs tied with rough twine, no festive bow -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#140b04" stroke-width="6.5">
+      <path d="M30 60 L7 17"/><path d="M30 60 L15 6"/><path d="M31 60 L25 2"/><path d="M33 60 L37 2"/>
+      <path d="M34 60 L48 5"/><path d="M34 60 L57 16"/>
+      <path d="M17 32 L8 29"/><path d="M20 21 L13 14"/><path d="M28 14 L22 10"/><path d="M37 15 L43 10"/>
+      <path d="M44 22 L52 18"/><path d="M47 30 L57 29"/>
+    </g>
+    <g stroke="#5b3a1e" stroke-width="3.2">
+      <path d="M30 60 L7 17"/><path d="M30 60 L15 6"/><path d="M31 60 L25 2"/><path d="M33 60 L37 2"/>
+      <path d="M34 60 L48 5"/><path d="M34 60 L57 16"/>
+      <path d="M17 32 L8 29"/><path d="M20 21 L13 14"/><path d="M28 14 L22 10"/><path d="M37 15 L43 10"/>
+      <path d="M44 22 L52 18"/><path d="M47 30 L57 29"/>
+    </g>
   </g>
-  <g stroke="#8b5a2b" stroke-width="2.6" stroke-linecap="round" fill="none">
-    <path d="M30 60 L22 6"/><path d="M31 60 L28 3"/><path d="M33 60 L37 3"/>
-    <path d="M34 60 L44 7"/><path d="M29 60 L14 11"/><path d="M35 60 L51 12"/>
-    <path d="M24 19 L17 15"/><path d="M41 21 L47 16"/><path d="M27 13 L24 7"/><path d="M47 25 L54 23"/>
+  <!-- thorns -->
+  <g fill="#140b04">
+    <path d="M12 27 l-4 1 l3 -4 Z"/><path d="M19 15 l-4 -1 l3 -3 Z"/><path d="M27 8 l-3 -2 l4 -2 Z"/>
+    <path d="M38 9 l3 -3 l1 4 Z"/><path d="M47 13 l4 -1 l-1 4 Z"/><path d="M52 24 l5 0 l-3 3 Z"/>
+    <path d="M16 39 l-4 0 l3 -3 Z"/><path d="M48 37 l4 1 l-4 3 Z"/>
   </g>
-  <rect x="25" y="37" width="16" height="7" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
-  <path d="M33 40 C24 30 17 37 23 44 C26 46 30 43 33 40 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M33 40 C42 30 49 37 43 44 C40 46 36 43 33 40 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M31 42 L26 54 M35 42 L40 54" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+  <!-- rough grey twine -->
+  <rect x="21" y="40" width="22" height="9" rx="3" fill="#57534e" stroke="#1c1917" stroke-width="2.5"/>
+  <path d="M25 41 L22 48 M30 41 L27 48 M35 41 L32 48 M40 41 L37 48" stroke="#292524" stroke-width="2" stroke-linecap="round"/>
+  <path d="M42 46 Q47 50 44 55" fill="none" stroke="#1c1917" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M42 46 Q47 50 44 55" fill="none" stroke="#57534e" stroke-width="2" stroke-linecap="round"/>
 </svg>

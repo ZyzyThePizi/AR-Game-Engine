@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- rotten apple (rohadt alma): sickly brown-olive, rot spots, a wilted leaf, a worm and a fly -->
+  <path d="M30 20 C22 13 6 15 6 35 C6 51 18 61 27 59 C29 58.5 33 58.5 35 59 C44 61 56 51 56 35 C56 15 40 13 30 20 Z"
+        fill="#8c7d34" stroke="#2e2709" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M12 30 C12 22 18 19 23 20" fill="none" stroke="#b5a65a" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <!-- rot spots -->
+  <g fill="#5a4413" stroke="#3b2c0b" stroke-width="1.5">
+    <path d="M14 42 C12 37 18 34 22 37 C26 40 24 47 19 47 C16 47 15 45 14 42 Z"/>
+    <path d="M30 50 C30 46 36 45 37 49 C38 53 31 54 30 50 Z"/>
+    <ellipse cx="26" cy="29" rx="3.5" ry="2.6"/>
+  </g>
+  <g fill="#2e2709"><circle cx="19" cy="41" r="1.4"/><circle cx="33" cy="50" r="1"/></g>
+  <!-- stem and wilted leaf -->
+  <path d="M30 20 Q29 12 32 7" fill="none" stroke="#2e2709" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M31 11 C23 9 17 13 15 19 C22 20 28 17 31 11 Z" fill="#78716c" stroke="#292524" stroke-width="2" stroke-linejoin="round"/>
+  <!-- worm coming out of its hole -->
+  <ellipse cx="43" cy="33" rx="4.5" ry="3.5" fill="#1c1604"/>
+  <path d="M43 33 C48 31 52 26 50 19" fill="none" stroke="#831843" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M43 33 C48 31 52 26 50 19" fill="none" stroke="#f472b6" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M47 30 L50 28 M49 25 L52 24" stroke="#be185d" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="50" cy="17" r="5.2" fill="#f472b6" stroke="#831843" stroke-width="2"/>
+  <circle cx="48.3" cy="16" r="1.3" fill="#1f2937"/>
+  <circle cx="52.2" cy="16" r="1.3" fill="#1f2937"/>
+  <!-- fly -->
+  <ellipse cx="53" cy="4.5" rx="3.6" ry="2.4" fill="#e5e7eb" stroke="#374151" stroke-width="1" opacity="0.9"/>
+  <ellipse cx="57" cy="5.5" rx="3" ry="2" fill="#e5e7eb" stroke="#374151" stroke-width="1" opacity="0.9"/>
+  <ellipse cx="55" cy="8" rx="2.6" ry="2" fill="#111827"/>
+  <path d="M58 11 q2 -1 3 1 M47 9 q-2 -2 -4 0" fill="none" stroke="#374151" stroke-width="1" stroke-linecap="round"/>
+</svg>

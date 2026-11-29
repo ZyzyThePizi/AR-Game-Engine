@@ -4,11 +4,12 @@ import * as normalizationUtils from "../../utils/normalizationMethods";
 import { Effects } from "../../utils/effects";
 import * as gameUi from "../../utils/gameUi";
 import { GameOverScreen } from "./GameOverScreen";
-import { byDifficulty, byTheme, isMikulas, scoreMultiplier } from "../../state/settings";
+import { byDifficulty, byTheme, isMikulas } from "../../state/settings";
 import { GameType, gameName } from "../../DataTypes/GameTypes";
 import { t } from "../../utils/i18n";
 import { PowerUpArt, POWER_UP_COLORS } from "../../utils/powerUps";
 import { glowSprite, imageSprite } from "../../utils/sprites";
+import { formatPoints, leaderboardKey, ScoreKeeper } from "../../utils/scoring";
 
 type ItemKind = 'package' | 'virus';
 
@@ -22,7 +23,7 @@ const ITEM_ART: Record<ItemKind, { classic: string[], mikulas: string[] }> = {
     },
     virus: {
         classic: ["assets/nonFriendlyVirus.svg"],
-        mikulas: ["assets/mikulas/rod.svg", "assets/mikulas/coal.svg", "assets/mikulas/banana.svg", "assets/mikulas/cactus.svg"]
+        mikulas: ["assets/mikulas/rod.svg", "assets/mikulas/coal.svg", "assets/mikulas/rottenApple.svg", "assets/mikulas/fishBone.svg"]
     }
 };
 
@@ -48,9 +49,6 @@ export class FilterTheTraffic {
     private readonly VIRUS_SPEED = byDifficulty({ easy: 55, medium: 70, hard: 95 });
     private readonly SWAY_PX = 14;
     private readonly HAND_RADIUS = 0.05;
-    // both scale with the difficulty multiplier, so the final score is multiplied as a whole
-    private readonly PACKAGE_POINTS = Math.round(100 * scoreMultiplier());
-    private readonly VIRUS_PENALTY = Math.round(200 * scoreMultiplier());
     private readonly SECOND_PACKAGE_AT_MS = byDifficulty({ easy: 20000, medium: 20000, hard: 15000 });
     private readonly SECOND_VIRUS_AT_MS = byDifficulty({ easy: 40000, medium: 30000, hard: 20000 });
     private readonly BODY_FLASH_MS = 500;
@@ -61,7 +59,7 @@ export class FilterTheTraffic {
     private readonly CLOCK_RADIUS = 34;
     private readonly TIME_FLASH_MS = 900;
     // the Mikulás edition gets its own leaderboard
-    private readonly LEADERBOARD_KEY = byTheme({ classic: "filterTheTrafficLeaderboard", mikulas: "catchTheGiftsLeaderboard" });
+    private readonly LEADERBOARD_KEY = leaderboardKey(byTheme({ classic: "filterTheTrafficLeaderboard", mikulas: "catchTheGiftsLeaderboard" }));
     private readonly mikulas = isMikulas();
 
     private cvWidth: number;
@@ -70,6 +68,7 @@ export class FilterTheTraffic {
     private hudCanvas: HTMLCanvasElement;
     private hudCtx: any;
     private effects = new Effects();
+    private score = new ScoreKeeper();      // +100 per catch, −100 per bad hit (utils/scoring.ts)
     private images: Record<ItemKind, HTMLImageElement[]>;
 
     private items: FallingItem[] = [];
@@ -113,7 +112,6 @@ export class FilterTheTraffic {
 
     private initGame(): void {
         this.ctx.clearRect(0, 0, this.cvWidth, this.cvHeight);
-        gameController.score = 0;
         this.items = [this.createItem('package'), this.createItem('virus')];
         this.lastFrameTime = performance.now();
         this.animationId = requestAnimationFrame(() => this.gameLoop());
@@ -202,18 +200,18 @@ export class FilterTheTraffic {
 
             if (item.kind === 'package' && hands.some(hand => this.isCircleOverlap(circle, hand))) {
                 this.caught++;
-                gameController.score += this.PACKAGE_POINTS;
+                const points = this.score.good();
                 this.effects.burst(x, item.y, "#22c55e");
-                this.effects.floatText(x, item.y - 35, "+" + this.PACKAGE_POINTS, "#22c55e");
+                this.effects.floatText(x, item.y - 35, formatPoints(points), "#22c55e");
                 this.respawn(item);
             } else if (item.kind === 'virus' && (this.isOnBody(circle, body) || hands.some(hand => this.isCircleOverlap(circle, hand)))) {
                 // a bad item costs points whether it lands on the shoulders or the player grabs it
                 const onBody = this.isOnBody(circle, body);
                 this.badHits++;
-                gameController.score -= this.VIRUS_PENALTY;
+                const points = this.score.mistake();
                 if (onBody) this.bodyFlashMs = this.BODY_FLASH_MS;
                 this.effects.burst(x, item.y, gameUi.COLORS.danger, 22);
-                this.effects.floatText(x, item.y - 35, "-" + this.VIRUS_PENALTY, gameUi.COLORS.danger);
+                this.effects.floatText(x, item.y - 35, formatPoints(points), gameUi.COLORS.danger);
                 this.respawn(item);
             } else if (item.y - this.ITEM_RADIUS >= this.cvHeight) {
                 this.respawn(item);
@@ -362,15 +360,16 @@ export class FilterTheTraffic {
         const timeColor = this.timeFlashMs > 0 ? POWER_UP_COLORS.time : remaining <= 10000 ? gameUi.COLORS.danger : "#FFFFFF";
         const progress = Math.min(1, remaining / this.GAME_MS);
         // the HUD only changes a few times a second: redraw it only then
-        const key = [gameController.score, Math.ceil(remaining / 1000), timeColor, progress.toFixed(2), this.caught].join("|");
+        const key = [this.score.total, Math.ceil(remaining / 1000), timeColor, progress.toFixed(2), this.caught].join("|");
         if (key === this.hudKey) return;
         this.hudKey = key;
         this.hudCtx.clearRect(0, 0, this.hudCanvas.width, this.hudCanvas.height);
 
-        gameUi.drawStat(this.hudCtx, 110, cy, 190, t("score"), String(gameController.score), gameUi.COLORS.warning);
+        // same layout in every game: the score is always top right
+        gameUi.drawStat(this.hudCtx, 110, cy, 190, t("caught"), String(this.caught), "#22c55e");
         gameUi.drawStat(this.hudCtx, this.cvWidth / 2, cy, 180, t("time"), Math.ceil(remaining / 1000) + " s",
             timeColor, progress);
-        gameUi.drawStat(this.hudCtx, this.cvWidth - 110, cy, 190, t("caught"), String(this.caught), "#22c55e");
+        gameUi.drawStat(this.hudCtx, this.cvWidth - 110, cy, 190, t("score"), String(this.score.total), gameUi.COLORS.warning);
     }
 
     private endGame(): void {
@@ -381,7 +380,6 @@ export class FilterTheTraffic {
         this.clock = null;
         this.effects.clear();
 
-        const score = gameController.score;
         new GameOverScreen({
             ctx: this.ctx,
             cvWidth: this.cvWidth,
@@ -391,7 +389,7 @@ export class FilterTheTraffic {
                 { label: t("packagesCaught"), value: String(this.caught) },
                 { label: t("virusHits"), value: String(this.badHits) }
             ],
-            score: score,
+            score: this.score.total,
             leaderboardKey: this.LEADERBOARD_KEY
         });
     }

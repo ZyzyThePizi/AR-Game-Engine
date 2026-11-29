@@ -112,7 +112,7 @@ Open it with the gear button (hand hold, click, or **S**). Choose an option by h
 | Classic | Mikulás | What the player does |
 |---|---|---|
 | Save the Server | **Save the Snowman** | Catch the **fireballs** before they melt the snowman (it shrinks as it loses health). The repair kit is a **snowball**. |
-| Filter the Traffic | **Catch the Gifts** | Catch the **toys** (teddy bear, building brick, ball, doll, book). Don't touch the naughty things and keep them off your shoulders: **birch switch, coal, banana peel, cactus**. |
+| Filter the Traffic | **Catch the Gifts** | Catch the **toys** (teddy bear, building brick, ball, doll, book). Don't touch the naughty things and keep them off your shoulders: **birch switch, coal, rotten apple, fish skeleton**. |
 | Patch the Server | **Shine the Boots** | Hold a hand on a **muddy boot** (yellow, then red) to brush it clean. A boot left dirty gets the **virgács** and is lost. Hotfix is a **magic star**, Freeze stays a snowflake. |
 
 - Snow falls over the picture and the page, and the left column shows a light string and **Happy St. Nicholas Day!**.
@@ -128,6 +128,18 @@ Open it with the gear button (hand hold, click, or **S**). Choose an option by h
 | **Hard** | faster pace, more threats, smaller bonuses | **×1.5** |
 
 - **Points are multiplied** by the difficulty's multiplier, so harder games earn more points.
+
+### Scoring (same in every game)
+
+| What happens | Points on Medium | Easy | Hard |
+|---|---|---|---|
+| **Good action**: block a virus, catch a package, patch a server | **+100** | +50 | +150 |
+| **Mistake**: a virus hits the server, you touch a bad item, a server is lost | **−100** | −50 | −150 |
+| **End bonus** in Save the Server: per health point left | **+100** | +50 | +150 |
+| **End bonus** in Patch the Server: per second survived | **+10** | +5 | +15 |
+
+- The **POINTS** box is always in the **top-right corner** of the HUD and counts live; the floating "+100" texts show every change.
+- The score never goes below zero.
 - Each game has **one leaderboard for all difficulties**; every entry shows a colored tag with the difficulty it was played on.
 - The difficulty is shown before every game (see the countdown) and in the menu's Settings button.
 
@@ -154,19 +166,19 @@ Open it with the gear button (hand hold, click, or **S**). Choose an option by h
 
 **Goal:** protect the server in the middle from viruses.
 
-- Viruses fly in from the edges of the screen toward the server. **Touch a virus with your hand** to block it (**BLOCKED** +1).
-- Every virus that reaches the server costs **1 health**. The server's glow shows its state: green, then yellow, then red.
+- Viruses fly in from the edges of the screen toward the server. **Touch a virus with your hand** to block it: **+100 points**.
+- Every virus that reaches the server costs **1 health** and **−100 points**. The server's glow shows its state: green, then yellow, then red.
 - **Time:** 45 seconds, extendable with the stopwatch.
 - **The game ends** when the time runs out or the server's health reaches 0.
-- **HUD:** HEALTH (10 segments), TIME, BLOCKED.
+- **HUD:** HEALTH (10 segments), TIME, POINTS.
 
 **Collectibles:** the **stopwatch** (extra time) and the **repair kit** (extra health). See [section 8](#8-power-ups-and-collectibles).
 
 ![Repair kit](images/en/save-repair-kit.png)
 
-**Score:** `(health left + 1) × viruses blocked × 10 × multiplier`
+**Score:** `blocked × 100 − hits × 100 + health left × 100`, all times the multiplier.
 
-*Example on Medium: 7 health left and 23 blocked → (7 + 1) × 23 × 10 × 1 = 1,840 points.* Blocking a lot **and** keeping the server healthy both count.
+*Example on Medium: 30 blocked, 3 hits, 7 health left → 3,000 − 300 + 700 = 3,400 points.* Blocking a lot **and** keeping the server healthy both count.
 
 | | Easy | Medium | Hard |
 |---|---|---|---|
@@ -183,16 +195,16 @@ Open it with the gear button (hand hold, click, or **S**). Choose an option by h
 
 **Goal:** catch the good packages and keep the viruses away from your body.
 
-- Green **packages** fall from the top. **Touch them with your hand** to catch them: **+100 points** (× multiplier).
-- Red **viruses** fall too. The dashed zone around your **shoulders** is your body. A virus that falls into it costs **−200 points** (× multiplier), and so does **touching a virus with your hand**. Dodge viruses by moving sideways and keep your hands away from them.
+- Green **packages** fall from the top. **Touch them with your hand** to catch them: **+100 points**.
+- Red **viruses** fall too. The dashed zone around your **shoulders** is your body. A virus that falls into it costs **−100 points**, and so does **touching a virus with your hand**. Dodge viruses by moving sideways and keep your hands away from them.
 - Missed packages cost nothing.
 - **Time:** 60 seconds, extendable with the stopwatch.
 - It gets busier over time: a second package and a second virus join during the game.
-- **HUD:** POINTS, TIME, CAUGHT.
+- **HUD:** CAUGHT, TIME, POINTS.
 
 **Collectible:** a falling **stopwatch** for extra time.
 
-**Score:** `packages caught × 100 − virus hits × 200`, all multiplied by the difficulty multiplier. On Easy a package is worth +50 and a hit −100; on Hard +150 and −300. The score can go below zero.
+**Score:** `packages caught × 100 − virus hits × 100`, times the multiplier. On Easy a package is worth +50 and a hit −50; on Hard +150 and −150.
 
 | | Easy | Medium | Hard |
 |---|---|---|---|
@@ -211,17 +223,17 @@ Open it with the gear button (hand hold, click, or **S**). Choose an option by h
 
 - 15 servers, all **green** (healthy) at the start.
 - From time to time a random server gets an **outdated** operating system: it turns **yellow** ⚠, and if nobody helps, **red**. The bar under it shows how much time is left.
-- **Hold your hand on a yellow or red server** until the ring fills (about 1.5 seconds) to **patch** it back to green (**PATCHED** +1). Moving your hand away resets the ring.
-- A server left red too long turns **black**. It is lost for good (**DOWN**).
+- **Hold your hand on a yellow or red server** until the ring fills (about 1.5 seconds) to **patch** it back to green: **+100 points**. Moving your hand away resets the ring.
+- A server left red too long turns **black**. It is lost for good (**DOWN**): **−100 points**.
 - **The game ends when 5 servers are black.** There is no time limit.
 - **It speeds up:** every 20 seconds the yellow and red phases get shorter and servers go outdated more often. The HUD's **SPEED** shows the level.
-- **HUD:** SPEED (or FROZEN during a Freeze), SURVIVAL time, DOWN (5 segments), PATCHED.
+- **HUD:** SPEED (or FROZEN during a Freeze), SURVIVAL time, DOWN (5 segments), POINTS.
 
 **Power-ups:** **Freeze** and **Hotfix**. They only appear once the game has sped up (see [section 8](#8-power-ups-and-collectibles)).
 
 ![Patch the Server power-ups](images/en/patch-power-ups.png)
 
-**Score:** `survived seconds × multiplier`, rounded. For example 150 seconds on Hard = 225 points.
+**Score:** `patched × 100 − lost × 100 + survived seconds × 10`, times the multiplier. *Example on Medium: 2 minutes, 50 patched, 5 lost → 5,000 − 500 + 1,200 = 5,700 points.*
 
 | | Easy | Medium | Hard |
 |---|---|---|---|
@@ -307,6 +319,6 @@ The leaderboards are **stored in this browser on this computer**. They survive a
 | **Goal** | Block the viruses | Catch packages, dodge viruses | Patch yellow/red servers |
 | **How** | Touch viruses | Touch packages; don't touch viruses, keep them off your shoulders | Hold your hand on a server |
 | **Length** | 45 s (+ stopwatches) | 60 s (+ stopwatches) | Until 5 servers are down |
-| **Score** | (health + 1) × blocked × 10 | +100 per package, −200 per virus that hits a hand or the shoulders | 1 point per second survived |
+| **Score** | +100 per block, −100 per hit, +100 per health left | +100 per package, −100 per virus that hits a hand or the shoulders | +100 per patch, −100 per lost server, +10 per second survived |
 | **Pickups** | Stopwatch, repair kit | Stopwatch | Freeze, Hotfix |
 | **Multiplier** | Easy ×0.5 · Medium ×1 · Hard ×1.5 | same | same |

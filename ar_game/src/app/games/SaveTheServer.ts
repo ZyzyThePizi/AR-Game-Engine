@@ -2,11 +2,12 @@ import { gameController } from "../../state/gameController";
 import { Effects } from "../../utils/effects";
 import * as gameUi from "../../utils/gameUi";
 import { GameOverScreen } from "./GameOverScreen";
-import { byDifficulty, byTheme, isMikulas, scoreMultiplier } from "../../state/settings";
+import { byDifficulty, byTheme, isMikulas } from "../../state/settings";
 import { GameType, gameName } from "../../DataTypes/GameTypes";
 import { t } from "../../utils/i18n";
 import { PowerUpArt, POWER_UP_COLORS } from "../../utils/powerUps";
 import { drawSprite, glowSprite, imageSprite } from "../../utils/sprites";
+import { formatPoints, leaderboardKey, POINTS, ScoreKeeper } from "../../utils/scoring";
 
 interface Virus {
     x: number,
@@ -28,7 +29,6 @@ export class SaveTheServer {
     private readonly MAX_HEALTH = 10;
     private readonly VIRUS_COUNT = byDifficulty({ easy: 4, medium: 5, hard: 6 });
     private readonly VIRUS_SPEED = byDifficulty({ easy: 52, medium: 70, hard: 92 });     // px per second
-    private readonly SCORE_MULTIPLIER = scoreMultiplier();
     private readonly VIRUS_RADIUS = 25;
     private readonly HAND_RADIUS = 0.05;
     private readonly SERVER_WIDTH = 250;
@@ -53,7 +53,7 @@ export class SaveTheServer {
     private readonly SERVER_GLOW_BLUR = 40;
     // Mikulás theme ("Save the Snowman"): fireballs fly at a snowman that shrinks as it melts.
     // It has its own leaderboard.
-    private readonly LEADERBOARD_KEY = byTheme({ classic: "saveTheServerLeaderboard", mikulas: "saveTheSnowmanLeaderboard" });
+    private readonly LEADERBOARD_KEY = leaderboardKey(byTheme({ classic: "saveTheServerLeaderboard", mikulas: "saveTheSnowmanLeaderboard" }));
     private readonly mikulas = isMikulas();
     private readonly MAX_MELT = 0.22;               // snowman height lost at zero health
     // The snowman's shape in snowman.svg (250x350): its three snowballs and the hat. Fireballs hit
@@ -72,6 +72,8 @@ export class SaveTheServer {
     private hudCanvas: HTMLCanvasElement;
     private hudCtx: any;
     private effects = new Effects();
+    // +100 per block, −100 per hit, +100 per health point left at the end (utils/scoring.ts)
+    private score = new ScoreKeeper();
     private serverImage: HTMLImageElement;
     private virusImage: HTMLImageElement;
 
@@ -124,7 +126,6 @@ export class SaveTheServer {
 
     private initGame(): void {
         this.ctx.clearRect(0, 0, this.cvWidth, this.cvHeight);
-        gameController.score = 0;
         gameController.castleHealth = this.health;
         this.lastFrameTime = performance.now();
         this.animationId = requestAnimationFrame(() => this.gameLoop());
@@ -183,9 +184,9 @@ export class SaveTheServer {
 
             if (hands.some(hand => this.isHandOnVirus(hand, virus))) {
                 this.blocked++;
-                gameController.score = this.blocked;
+                const points = this.score.good();
                 this.effects.burst(virus.x, virus.y, "#22c55e");
-                this.effects.floatText(virus.x, virus.y - 30, "+1", "#22c55e");
+                this.effects.floatText(virus.x, virus.y - 30, formatPoints(points), "#22c55e");
                 return false;
             }
 
@@ -193,8 +194,10 @@ export class SaveTheServer {
                 this.health = Math.max(0, this.health - 1);
                 gameController.castleHealth = this.health;
                 this.hitFlashMs = this.HIT_FLASH_MS;
+                const points = this.score.mistake();
                 this.effects.burst(virus.x, virus.y, gameUi.COLORS.danger, 22);
-                this.effects.floatText(virus.x, virus.y - 30, t("lifeLost", { n: 1 }), gameUi.COLORS.danger);
+                this.effects.floatText(virus.x, virus.y - 30, formatPoints(points), gameUi.COLORS.danger);
+                this.effects.floatText(virus.x, virus.y - 58, t("lifeLost", { n: 1 }), gameUi.COLORS.danger);
                 return false;
             }
             return true;
@@ -472,7 +475,7 @@ export class SaveTheServer {
         const healthColor = this.healFlashMs > 0 ? "#4ade80" : this.healthColor();
         const progress = Math.min(1, remaining / this.GAME_MS);
         // the HUD only changes a few times a second: redraw it only then
-        const key = [this.health, healthColor, Math.ceil(remaining / 1000), timeColor, progress.toFixed(2), this.blocked].join("|");
+        const key = [this.health, healthColor, Math.ceil(remaining / 1000), timeColor, progress.toFixed(2), this.score.total].join("|");
         if (key === this.hudKey) return;
         this.hudKey = key;
         this.hudCtx.clearRect(0, 0, this.hudCanvas.width, this.hudCanvas.height);
@@ -480,7 +483,8 @@ export class SaveTheServer {
         gameUi.drawSegmentBar(this.hudCtx, 130, cy, 230, t("health"), this.health, this.MAX_HEALTH, healthColor);
         gameUi.drawStat(this.hudCtx, this.cvWidth / 2, cy, 180, t("time"), Math.ceil(remaining / 1000) + " s",
             timeColor, progress);
-        gameUi.drawStat(this.hudCtx, this.cvWidth - 110, cy, 190, t("blocked"), String(this.blocked), "#22c55e");
+        // same layout in every game: the score is always top right
+        gameUi.drawStat(this.hudCtx, this.cvWidth - 110, cy, 190, t("score"), String(this.score.total), gameUi.COLORS.warning);
     }
 
     private endGame(): void {
@@ -492,7 +496,7 @@ export class SaveTheServer {
         this.kit = null;
         this.effects.clear();
 
-        const finalScore = Math.round((this.health + 1) * (this.blocked * 10) * this.SCORE_MULTIPLIER);
+        const lifeBonus = this.score.bonus(POINTS.lifeBonus, this.health);
         new GameOverScreen({
             ctx: this.ctx,
             cvWidth: this.cvWidth,
@@ -500,9 +504,9 @@ export class SaveTheServer {
             gameName: gameName(GameType.SaveTheServer),
             stats: [
                 { label: t("attacksBlocked"), value: String(this.blocked) },
-                { label: t("healthLeft"), value: this.health + " / " + this.MAX_HEALTH }
+                { label: t("healthLeft"), value: this.health + " / " + this.MAX_HEALTH + "  (" + formatPoints(lifeBonus) + ")" }
             ],
-            score: finalScore,
+            score: this.score.total,
             leaderboardKey: this.LEADERBOARD_KEY
         });
     }
